@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Taha - التوظيف</title>
+    <style>
+        /* ===== إعدادات عامة ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --success: #10b981;
+            --danger: #ef4444;
+            --border: #e2e8f0;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ===== الهيدر ===== */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .cta-button {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: #d97706;
+            transform: translateY(-2px);
+        }
+        
+        /* ===== الصفحات ===== */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* ===== الصفحة الرئيسية ===== */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .job-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .job-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .job-tag {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+        }
+        
+        /* ===== نموذج التقديم ===== */
+        .form-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin: 2rem auto;
+            max-width: 800px;
+        }
+        
+        .form-section h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--border);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .file-upload {
+            border: 2px dashed var(--border);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+        
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--border);
+        }
+        
+        /* ===== صفحة التأكيد ===== */
+        .confirmation-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 4rem auto;
+            border-top: 6px solid var(--success);
+        }
+        
+        .confirmation-icon {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 1.5rem;
+        }
+        
+        .application-number {
+            background-color: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            color: var(--secondary);
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+            position: relative;
+        }
+        
+        .steps:before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--border);
+            z-index: 1;
+        }
+        
+        .step {
+            background: white;
+            padding: 1rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            border: 2px solid var(--border);
+        }
+        
+        .step.active {
+            border-color: var(--primary);
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* ===== صفحة التتبع ===== */
+        .track-page {
+            padding: 3rem 0;
+        }
+        
+        .track-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .track-result {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: none;
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+        
+        .status-timeline {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: var(--light);
+            border-radius: 10px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .timeline-item.completed {
+            background-color: rgba(16, 185, 129, 0.1);
+            border-right: 4px solid var(--success);
+        }
+        
+        .timeline-item.current {
+            background-color: rgba(37, 99, 235, 0.1);
+            border-right: 4px solid var(--primary);
+            animation: pulse 2s infinite;
+        }
+        
+        .timeline-item.pending {
+            background-color: rgba(148, 163, 184, 0.1);
+            border-right: 4px solid var(--border);
+        }
+        
+        .timeline-item:hover {
+            transform: translateX(-5px);
+        }
+        
+        .timeline-icon {
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .completed .timeline-icon {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .current .timeline-icon {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .pending .timeline-icon {
+            background-color: var(--border);
+            color: var(--dark);
+        }
+        
+        .timeline-content {
+            flex: 1;
+        }
+        
+        .timeline-content h4 {
+            margin-bottom: 0.25rem;
+        }
+        
+        .timeline-content p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .application-details-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 0.75rem;
+        }
+        
+        .detail-label {
+            font-weight: bold;
+            width: 150px;
+            color: var(--secondary);
+        }
+        
+        .detail-value {
+            flex: 1;
+        }
+        
+        /* ===== صفحة الأسئلة الشائعة ===== */
+        .faq-page {
+            padding: 3rem 0;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+        
+        .faq-item:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            background-color: var(--light);
+            transition: background-color 0.3s;
+        }
+        
+        .faq-question:hover {
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+        
+        .faq-question.active {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+        
+        .faq-question.active i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            line-height: 1.7;
+        }
+        
+        .faq-answer.open {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 1000px;
+        }
+        
+        .faq-categories {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .faq-category-btn {
+            background: white;
+            border: 2px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .faq-category-btn:hover,
+        .faq-category-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        
+        /* ===== صفحة الاتصال ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        /* ===== الفوتر ===== */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* ===== التجاوب ===== */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .form-section {
+                padding: 1rem;
+            }
+            
+            .detail-row {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+            
+            .detail-label {
+                width: 100%;
+            }
+        }
+        
+        /* ===== أدوات ===== */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .alert-success {
+            background-color: rgba(16, 185, 129, 0.1);
+            border-right: 4px solid var(--success);
+            color: var(--success);
+        }
+        
+        .alert-warning {
+            background-color: rgba(245, 158, 11, 0.1);
+            border-right: 4px solid var(--accent);
+            color: #d97706;
+        }
+        
+        .alert-danger {
+            background-color: rgba(239, 68, 68, 0.1);
+            border-right: 4px solid var(--danger);
+            color: var(--danger);
+        }
+        
+        .alert-info {
+            background-color: rgba(37, 99, 235, 0.1);
+            border-right: 4px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .social-platforms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .social-platform {
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .social-platform:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .social-platform.youtube { border-color: #FF0000; }
+        .social-platform.telegram { border-color: #0088cc; }
+        .social-platform.whatsapp { border-color: #25D366; }
+        
+        .social-platform i {
+            font-size: 1.5rem;
+        }
+        
+        .social-platform.youtube i { color: #FF0000; }
+        .social-platform.telegram i { color: #0088cc; }
+        .social-platform.whatsapp i { color: #25D366; }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Master Taha</span>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')" class="active">الرئيسية</a></li>
+                        <li><a href="#" onclick="showPage('apply')">تقديم طلب</a></li>
+                        <li><a href="#" onclick="showPage('track')">تتبع الطلب</a></li>
+                        <li><a href="#" onclick="showPage('faq')">الأسئلة الشائعة</a></li>
+                        <li><a href="#" onclick="showPage('contact')">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+                
+                <a href="#" onclick="showPage('apply')" class="cta-button">
+                    <i class="fas fa-rocket"></i> قدم الآن
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- الصفحة الرئيسية -->
+    <section id="home-page" class="page active">
+        <div class="container">
+            <div class="hero">
+                <h1>Master Taha Careers</h1>
+                <p class="hero-subtitle">Where Teen Talent Builds the Future</p>
+                
+                <!-- قسم الموقع -->
+                <div class="alert alert-info">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <strong>📍 مقر الشركة:</strong> حلب، سوريا - نعمل على إعادة الإبداع التقني إلى المدينة التاريخية
+                </div>
+                
+                <div class="alert alert-success">
+                    <i class="fas fa-info-circle"></i>
+                    نبحث عن مراهقين موهوبين (16-19 سنة) من حلب وسوريا والعالم العربي للانضمام إلى فريقنا
+                </div>
+                
+                <!-- منصات التواصل الاجتماعي -->
+                <div class="social-platforms">
+                    <a href="https://youtube.com/channel/UCiGXynuw9cIlM0nbMpTrcxA?si=sruQhkdxRyaVYmLH" 
+                       target="_blank" class="social-platform youtube">
+                        <i class="fab fa-youtube"></i>
+                        <span>قناة اليوتيوب</span>
+                    </a>
+                    
+                    <a href="https://t.me/boost/mastertaha1" 
+                       target="_blank" class="social-platform telegram">
+                        <i class="fab fa-telegram"></i>
+                        <span>قناة التلجرام</span>
+                    </a>
+                    
+                    <a href="https://whatsapp.com/channel/0029VbBzRpi9mrGb1NNSjR2B" 
+                       target="_blank" class="social-platform whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>قناة الواتساب</span>
+                    </a>
+                </div>
+                
+                <div class="features">
+                    <div class="feature-card">
+                        <i class="fas fa-coins"></i>
+                        <h3>نظام رواتب فريد</h3>
+                        <p>100% بعملتنا الداخلية (MT Coins)</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-bank"></i>
+                        <h3>بنك داخلي خاص</h3>
+                        <p>MT Bank لكل موظف</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-users"></i>
+                        <h3>بيئة صديقة</h3>
+                        <p>مصممة خصيصاً للمراهقين</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>مقر الشركة</h3>
+                        <p>📍 حلب، سوريا</p>
+                        <p>من القلب التاريخي للتقنية</p>
+                    </div>
+                </div>
+                
+                <h2>الوظائف المتاحة الآن</h2>
+                <div class="jobs-grid">
+                    <div class="job-card">
+                        <h3><i class="fas fa-gamepad"></i> مطور ألعاب</h3>
+                        <p>Unity/Unreal Engine</p>
+                        <span class="job-tag">عاجل</span>
+                        <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">📍 حلب أو عن بُعد</p>
+                    </div>
+                    
+                    <div class="job-card">
+                        <h3><i class="fas fa-mobile-alt"></i> مطور تطبيقات</h3>
+                        <p>جوال وويب</p>
+                        <span class="job-tag">عاجل</span>
+                        <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">📍 حلب أو عن بُعد</p>
+                    </div>
+                    
+                    <div class="job-card">
+                        <h3><i class="fas fa-paint-brush"></i> مصمم ألعاب</h3>
+                        <p>2D/3D Design</p>
+                        <span class="job-tag">عاجل</span>
+                        <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">📍 حلب أو عن بُعد</p>
+                    </div>
+                    
+                    <div class="job-card">
+                        <h3><i class="fas fa-palette"></i> مصمم واجهات</h3>
+                        <p>UI/UX Designer</p>
+                        <span class="job-tag">مفتوح</span>
+                        <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">📍 حلب أو عن بُعد</p>
+                    </div>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>ملاحظة مهمة:</strong> جميع الجنسيات مسموحة باستثناء الإسرائيلية | الحد الأدنى للعمر: 16 سنة
+                </div>
+                
+                <button onclick="showPage('apply')" class="cta-button" style="font-size: 1.2rem; padding: 1rem 3rem;">
+                    <i class="fas fa-rocket"></i> ابدأ التقديم الآن
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة التقديم -->
+    <section id="apply-page" class="page">
+        <div class="container">
+            <h1 style="text-align: center; margin: 2rem 0; color: var(--secondary);">
+                <i class="fas fa-file-signature"></i> نموذج التقديم
+            </h1>
+            
+            <form id="application-form">
+                <!-- الجزء 1: المعلومات الشخصية -->
+                <div class="form-section">
+                    <h2><i class="fas fa-user"></i> الجزء 1: من أنت؟</h2>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <strong>مقر الشركة:</strong> حلب، سوريا - نرحب بالمتقدمين من جميع أنحاء العالم (إسرائيل ممنوعة)
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fullName">الاسم الكامل (كما في الهوية) *</label>
+                        <input type="text" id="fullName" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="birthDate">تاريخ الميلاد * (يجب أن تكون 16+)</label>
+                        <input type="date" id="birthDate" class="form-control" required max="2008-01-01">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nationality">الجنسية *</label>
+                        <select id="nationality" class="form-control" required>
+                            <option value="">اختر جنسيتك</option>
+                            <option value="SY">🇸🇾 سوري</option>
+                            <option value="JO">🇯🇴 أردني</option>
+                            <option value="LB">🇱🇧 لبناني</option>
+                            <option value="EG">🇪🇬 مصري</option>
+                            <option value="SA">🇸🇦 سعودي</option>
+                            <option value="AE">🇦🇪 إماراتي</option>
+                            <option value="OTHER">دولة أخرى</option>
+                        </select>
+                    </div>
+                    
+                    <div id="israel-warning" class="alert alert-danger hidden">
+                        <i class="fas fa-ban"></i>
+                        غير مسموح للتقديم من هذه الجنسية
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city">المدينة *</label>
+                        <input type="text" id="city" class="form-control" required placeholder="المدينة التي تقيم فيها">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="country">البلد *</label>
+                        <input type="text" id="country" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني *</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف (واتساب متاح) *</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                    </div>
+                </div>
+                
+                <!-- الجزء 2: المهارات التقنية -->
+                <div class="form-section">
+                    <h2><i class="fas fa-code"></i> الجزء 2: ماذا تجيد؟</h2>
+                    
+                    <div class="form-group">
+                        <label for="jobPosition">الوظيفة التي تتقدم لها *</label>
+                        <select id="jobPosition" class="form-control" required>
+                            <option value="">اختر الوظيفة</option>
+                            <option value="game-dev">🎮 مطور ألعاب (Unity/Unreal)</option>
+                            <option value="app-dev">📱 مطور تطبيقات جوال</option>
+                            <option value="game-design">🎨 مصمم ألعاب 2D/3D</option>
+                            <option value="ui-ux">🖌️ مصمم واجهات UI/UX</option>
+                            <option value="web-dev">💻 مطور ويب</option>
+                            <option value="qa">🧪 مختبر ألعاب وتطبيقات</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>مستوى خبرتك *</label>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="radio" name="experience" value="beginner" required>
+                                مبتدئ (أقل من سنة)
+                            </label>
+                            <label>
+                                <input type="radio" name="experience" value="intermediate">
+                                متوسط (1-3 سنوات)
+                            </label>
+                            <label>
+                                <input type="radio" name="experience" value="advanced">
+                                متقدم (3+ سنوات)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>ما هي أدواتك المفضلة؟</label>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;">
+                            <label><input type="checkbox" value="unity"> Unity</label>
+                            <label><input type="checkbox" value="unreal"> Unreal Engine</label>
+                            <label><input type="checkbox" value="blender"> Blender</label>
+                            <label><input type="checkbox" value="photoshop"> Photoshop</label>
+                            <label><input type="checkbox" value="figma"> Figma</label>
+                            <label><input type="checkbox" value="vscode"> VS Code</label>
+                            <label><input type="checkbox" value="flutter"> Flutter</label>
+                            <label><input type="checkbox" value="python"> Python</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="portfolio">رابط Portfolio الخاص بك *</label>
+                        <input type="url" id="portfolio" class="form-control" required placeholder="GitHub, Behance, موقع شخصي...">
+                    </div>
+                </div>
+                
+                <!-- الجزء 3: الوثائق -->
+                <div class="form-section">
+                    <h2><i class="fas fa-file-alt"></i> الجزء 3: أوراقك الثبوتية</h2>
+                    
+                    <div class="form-group">
+                        <label>صورة الهوية الرسمية *</label>
+                        <div class="file-upload" onclick="document.getElementById('idFile').click()">
+                            <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--primary);"></i>
+                            <p>انقر لرفع ملف (JPG, PNG, PDF - حجم max 5MB)</p>
+                            <input type="file" id="idFile" accept=".jpg,.png,.pdf" style="display: none;" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>سيرتك الذاتية (CV) *</label>
+                        <div class="file-upload" onclick="document.getElementById('cvFile').click()">
+                            <i class="fas fa-file-pdf" style="font-size: 2rem; color: var(--danger);"></i>
+                            <p>انقر لرفع ملف PDF</p>
+                            <input type="file" id="cvFile" accept=".pdf" style="display: none;" required>
+                        </div>
+                    </div>
+                    
+                    <div id="parent-approval-section" class="form-group hidden">
+                        <label>نموذج موافقة ولي الأمر (للمتقدمين تحت 18 سنة) *</label>
+                        <div class="file-upload" onclick="document.getElementById('parentFile').click()">
+                            <i class="fas fa-user-check" style="font-size: 2rem; color: var(--success);"></i>
+                            <p>انقر لرفع نموذج موافقة موقع</p>
+                            <input type="file" id="parentFile" accept=".jpg,.png,.pdf" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الجزء 4: الاختبار السريع -->
+                <div class="form-section">
+                    <h2><i class="fas fa-question-circle"></i> الجزء 4: تحدٍ سريع (5 دقائق)</h2>
+                    
+                    <div class="form-group">
+                        <label for="question1">1. ما الذي يثير حماسك في عالم الألعاب/التطبيقات؟ *</label>
+                        <textarea id="question1" class="form-control" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="question2">2. صف مشروعاً أنت فخور به (مدرسة، شخصي، أي شيء) *</label>
+                        <textarea id="question2" class="form-control" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="question3">3. ماذا ستضيف لـ Master Taha لو انضممت إلينا؟ *</label>
+                        <textarea id="question3" class="form-control" rows="3" required></textarea>
+                    </div>
+                </div>
+                
+                <!-- الجزء 5: الشروط -->
+                <div class="form-section">
+                    <h2><i class="fas fa-handshake"></i> الجزء 5: اتفاقنا</h2>
+                    
+                    <div class="alert alert-warning">
+                        <h4><i class="fas fa-exclamation-circle"></i> تنويه مهم:</h4>
+                        <ul style="margin-right: 1rem;">
+                            <li>الراتب 100% بعملة MT الداخلية</li>
+                            <li>يمكن صرف العملة داخل نظام الشركة فقط</li>
+                            <li>يوجد بنك داخلي (MT Bank) لكل موظف</li>
+                            <li>النظام مصمم خصيصاً للمراهقين الطموحين</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div style="background-color: var(--light); padding: 1rem; border-radius: 8px;">
+                            <label style="display: flex; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" id="terms" required>
+                                <span>✅ <strong>أقر وأوافق على ما يلي:</strong></span>
+                            </label>
+                            <ul style="margin-right: 2rem; margin-top: 1rem;">
+                                <li>أنا أبلغ من العمر 16 سنة أو أكثر</li>
+                                <li>لست حاملاً للجنسية الإسرائيلية ولا أقيم في إسرائيل</li>
+                                <li>جميع المعلومات التي قدمتها صحيحة وكاملة</li>
+                                <li>أوافق على نظام الراتب بعملة MT الداخلية</li>
+                                <li>إذا كنت تحت 18، أوافق على تواصل الشركة مع ولي أمري</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="form-navigation">
+                        <button type="button" class="cta-button" onclick="showPage('home')">
+                            <i class="fas fa-home"></i> الرئيسية
+                        </button>
+                        <button type="submit" class="cta-button" style="background-color: var(--success);">
+                            <i class="fas fa-paper-plane"></i> إرسال الطلب
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- صفحة التأكيد -->
+    <section id="confirmation-page" class="page">
+        <div class="container">
+            <div class="confirmation-card">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                
+                <h1>✅ تم استلام طلبك!</h1>
+                
+                <div class="alert alert-success">
+                    <i class="fas fa-check"></i>
+                    تهانينا! طلبك تم استلامه بنجاح في نظام Master Taha - حلب
+                </div>
+                
+                <div class="application-number" id="app-number">
+                    MT-APP-<span id="random-number">00128</span>
+                </div>
+                
+                <div class="application-details">
+                    <p><strong>تاريخ التقديم:</strong> <span id="app-date">15 مارس 2024</span></p>
+                    <p><strong>الوظيفة:</strong> <span id="app-position">مطور ألعاب</span></p>
+                    <p><strong>مقر المراجعة:</strong> <span style="color: var(--primary);">حلب، سوريا</span></p>
+                    <p><strong>حالة الطلب:</strong> <span style="color: var(--accent); font-weight: bold;">قيد المراجعة</span></p>
+                </div>
+                
+                <div class="alert alert-info">
+                    <h4><i class="fas fa-info-circle"></i> معلومات التواصل:</h4>
+                    <p>📧 <strong>البريد:</strong> mastrth14@gmail.com</p>
+                    <p>📱 <strong>الواتساب 1:</strong> 0959570730</p>
+                    <p>📱 <strong>الواتساب 2:</strong> 0982944894</p>
+                    
+                    <div style="margin-top: 1rem;">
+                        <p><strong>تابعنا على:</strong></p>
+                        <div class="social-links">
+                            <a href="https://youtube.com/channel/UCiGXynuw9cIlM0nbMpTrcxA?si=sruQhkdxRyaVYmLH" target="_blank" title="يوتيوب">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="https://t.me/boost/mastertaha1" target="_blank" title="تلجرام">
+                                <i class="fab fa-telegram"></i>
+                            </a>
+                            <a href="https://whatsapp.com/channel/0029VbBzRpi9mrGb1NNSjR2B" target="_blank" title="واتساب">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <p style="margin: 1.5rem 0; color: #666;">
+                    <i class="fas fa-lightbulb"></i>
+                    <strong>نصيحة:</strong> تابع بريدك الإلكتروني بانتظام وتأكد من فحص مجلد "الرسائل غير المرغوب فيها"
+                </p>
+                
+                <button onclick="showPage('home')" class="cta-button">
+                    <i class="fas fa-home"></i> العودة للصفحة الرئيسية
+                </button>
+                <button onclick="showPage('track')" class="cta-button" style="background-color: var(--dark); margin-right: 1rem;">
+                    <i class="fas fa-search"></i> تتبع حالة الطلب
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة التتبع -->
+    <section id="track-page" class="page track-page">
+        <div class="container">
+            <h1 style="text-align: center; margin: 2rem 0; color: var(--secondary);">
+                <i class="fas fa-search"></i> تتبع حالة طلبك
+            </h1>
+            
+            <div class="alert alert-info" style="max-width: 600px; margin: 0 auto 2rem;">
+                <i class="fas fa-info-circle"></i>
+                أدخل رقم الطلب والبريد الإلكتروني لمتابعة حالة طلبك في Master Taha - حلب
+            </div>
+            
+            <div class="track-form">
+                <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--secondary);">
+                    <i class="fas fa-tasks"></i> معلومات التتبع
+                </h3>
+                
+                <div class="form-group">
+                    <label for="track-number"><i class="fas fa-hashtag"></i> رقم الطلب</label>
+                    <input type="text" id="track-number" class="form-control" placeholder="مثال: MT-APP-00128">
+                    <small style="color: #666;">يمكنك العثور على رقم الطلب في بريد التأكيد</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="track-email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                    <input type="email" id="track-email" class="form-control" placeholder="البريد المستخدم في التقديم">
+                </div>
+                
+                <button onclick="trackApplication()" class="cta-button" style="width: 100%;">
+                    <i class="fas fa-search"></i> تتبع الطلب
+                </button>
+                
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <a href="#" onclick="showPage('contact')" style="color: var(--primary); text-decoration: none;">
+                        <i class="fas fa-question-circle"></i> لا تتذكر معلومات الطلب؟ تواصل معنا
+                    </a>
+                </div>
+            </div>
+            
+            <div id="track-result" class="track-result">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <h3 style="color: var(--secondary);">
+                        <i class="fas fa-file-alt"></i> حالة الطلب: 
+                        <span id="result-number" style="color: var(--primary);">MT-APP-00128</span>
+                    </h3>
+                    <p style="color: #666;">آخر تحديث: اليوم الساعة 10:30 صباحاً</p>
+                </div>
+                
+                <!-- تفاصيل الطلب -->
+                <div class="application-details-card">
+                    <h4 style="margin-bottom: 1rem; color: var(--secondary);">
+                        <i class="fas fa-info-circle"></i> تفاصيل الطلب
+                    </h4>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">اسم المتقدم:</div>
+                        <div class="detail-value" id="applicant-name">طه زيات</div>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">الوظيفة:</div>
+                        <div class="detail-value" id="applicant-position">مطور ألعاب (Unity/Unreal)</div>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">تاريخ التقديم:</div>
+                        <div class="detail-value" id="applicant-date">15 مارس 2024</div>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">مكان المراجعة:</div>
+                        <div class="detail-value" style="color: var(--primary); font-weight: bold;">
+                            <i class="fas fa-map-marker-alt"></i> حلب، سوريا
+                        </div>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">الحالة الحالية:</div>
+                        <div class="detail-value">
+                            <span style="background-color: var(--primary); color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.9rem;">
+                                قيد المراجعة التقنية
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- خط سير المراحل -->
+                <div class="status-timeline">
+                    <h4 style="margin-bottom: 1.5rem; color: var(--secondary); text-align: center;">
+                        <i class="fas fa-road"></i> مراحل الطلب
+                    </h4>
+                    
+                    <div class="timeline-item completed">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>استلام الطلب</h4>
+                            <p>15 مارس - 10:30 صباحاً</p>
+                            <small>تم استلام طلبك بنجاح في نظام Master Taha</small>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item completed">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>مراجعة أولية</h4>
+                            <p>مكتمل - 16 مارس</p>
+                            <small>✅ تمت الموافقة على المستندات | ⭐ المهارات التقنية جيدة</small>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item current">
+                        <div class="timeline-icon">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>اختبار تقني</h4>
+                            <p>قيد الانتظار</p>
+                            <small>الوقت المتوقع: 24-48 ساعة | سيتم إرسال الاختبار لبريدك الإلكتروني</small>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item pending">
+                        <div class="timeline-icon">
+                            <i class="far fa-clock"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>مقابلة تقنية</h4>
+                            <p>لم يحدد بعد</p>
+                            <small>سيتم تحديد موعد بعد اجتياز الاختبار التقني</small>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item pending">
+                        <div class="timeline-icon">
+                            <i class="far fa-clock"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>قرار نهائي</h4>
+                            <p>لم يحدد بعد</p>
+                            <small>سيتم إعلامك بالقرار النهائي عبر البريد الإلكتروني</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info">
+                    <h4><i class="fas fa-headset"></i> للتواصل معنا:</h4>
+                    <p>📧 <strong>البريد:</strong> mastrth14@gmail.com</p>
+                    <p>📱 <strong>الواتساب 1:</strong> 0959570730</p>
+                    <p>📱 <strong>الواتساب 2:</strong> 0982944894</p>
+                    
+                    <div style="margin-top: 0.5rem;">
+                        <small><i class="fas fa-clock"></i> ساعات العمل: 9 صباحاً - 5 مساءً (بتوقيت حلب)</small>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p style="color: #666; margin-bottom: 1rem;">
+                        <i class="fas fa-lightbulb"></i>
+                        <strong>نصيحة:</strong> تابع بريدك الإلكتروني بانتظام للاطلاع على التحديثات
+                    </p>
+                    
+                    <button onclick="showPage('contact')" class="cta-button" style="background-color: var(--dark); margin-right: 1rem;">
+                        <i class="fas fa-headset"></i> تواصل معنا للاستفسار
+                    </button>
+                    
+                    <button onclick="window.print()" class="cta-button" style="background-color: var(--success);">
+                        <i class="fas fa-print"></i> طباعة حالة الطلب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة الأسئلة الشائعة -->
+    <section id="faq-page" class="page faq-page">
+        <div class="container">
+            <h1 style="text-align: center; margin: 2rem 0; color: var(--secondary);">
+                <i class="fas fa-question-circle"></i> الأسئلة الشائعة
+            </h1>
+            
+            <div class="alert alert-info" style="max-width: 800px; margin: 0 auto 2rem;">
+                <i class="fas fa-info-circle"></i>
+                <strong>مرحباً بك في قسم الأسئلة الشائعة لـ Master Taha</strong>
+                <p style="margin-top: 0.5rem;">ابحث عن إجابات لأسئلتك حول نظام التوظيف والتقديم والعمل في شركتنا</p>
+            </div>
+            
+            <!-- فئات الأسئلة -->
+            <div class="faq-categories">
+                <button class="faq-category-btn active" onclick="filterFAQs('all')">جميع الأسئلة</button>
+                <button class="faq-category-btn" onclick="filterFAQs('general')">عامة</button>
+                <button class="faq-category-btn" onclick="filterFAQs('application')">التقديم</button>
+                <button class="faq-category-btn" onclick="filterFAQs('mt-system')">نظام MT</button>
+                <button class="faq-category-btn" onclick="filterFAQs('work')">العمل</button>
+                <button class="faq-category-btn" onclick="filterFAQs('contact')">التواصل</button>
+            </div>
+            
+            <!-- صندوق البحث -->
+            <div class="search-box">
+                <div class="form-group">
+                    <input type="text" id="faq-search" class="form-control" placeholder="🔍 ابحث في الأسئلة الشائعة..." 
+                           onkeyup="searchFAQs()">
+                </div>
+            </div>
+            
+            <!-- قائمة الأسئلة -->
+            <div class="faq-container" id="faq-list">
+                <!-- فئة: عامة -->
+                <div class="faq-item" data-category="general">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>من يمكنه التقديم على وظائف Master Taha؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>يمكن للمراهقين الذين تتراوح أعمارهم بين 16 و19 سنة التقديم على وظائفنا. نرحب بالمتقدمين من جميع أنحاء العالم باستثناء إسرائيل. المهارات التقنية والشغف بالتعلم أهم من المؤهلات الأكاديمية.</p>
+                        <p><strong>📍 المقر:</strong> حلب، سوريا - نعمل محلياً وعن بُعد</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="general">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>ما هي طبيعة العمل في Master Taha؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نحن شركة متخصصة في تطوير الألعاب والتطبيقات. العمل يشمل:</p>
+                        <ul style="margin-right: 1.5rem;">
+                            <li>تطوير ألعاب موبايل وكمبيوتر</li>
+                            <li>برمجة تطبيقات الويب والجوال</li>
+                            <li>تصميم واجهات المستخدم</li>
+                            <li>تصميم شخصيات وبيئات الألعاب</li>
+                            <li>اختبار البرمجيات</li>
+                        </ul>
+                        <p>نقدم مرونة في ساعات العمل لتناسب جداول الدراسة.</p>
+                    </div>
+                </div>
+                
+                <!-- فئة: التقديم -->
+                <div class="faq-item" data-category="application">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>ما هي خطوات التقديم؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>خطوات التقديم البسيطة:</p>
+                        <ol style="margin-right: 1.5rem;">
+                            <li>ملء نموذج التقديم عبر الموقع</li>
+                            <li>رفع المستندات المطلوبة (الهوية، السيرة الذاتية)</li>
+                            <li>الرد على الأسئلة السريعة</li>
+                            <li>المراجعة الأولية (1-3 أيام عمل)</li>
+                            <li>اختبار تقني إن لزم</li>
+                            <li>مقابلة عبر الإنترنت</li>
+                            <li>القرار النهائي</li>
+                        </ol>
+                        <p><strong>⏰ المدة المتوقعة:</strong> 5-7 أيام عمل</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="application">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>ما هي المستندات المطلوبة للتقديم؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>المستندات الإلزامية:</strong></p>
+                        <ul style="margin-right: 1.5rem;">
+                            <li>صورة الهوية الرسمية أو جواز السفر</li>
+                            <li>السيرة الذاتية (CV) بصيغة PDF</li>
+                            <li>صورة شخصية حديثة</li>
+                            <li>رابط Portfolio (GitHub، Behance، إلخ)</li>
+                        </ul>
+                        <p><strong>للمتقدمين تحت 18 سنة:</strong></p>
+                        <ul style="margin-right: 1.5rem;">
+                            <li>نموذج موافقة ولي الأمر موقع</li>
+                            <li>معلومات الاتصال بولي الأمر</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- فئة: نظام MT -->
+                <div class="faq-item" data-category="mt-system">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>ما هي عملة MT؟ وكيف تعمل؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>عملة MT هي عملة داخلية خاصة بشركة Master Taha. نظامنا المالي الفريد:</p>
+                        <ul style="margin-right: 1.5rem;">
+                            <li><strong>الرواتب:</strong> 100% بعملة MT</li>
+                            <li><strong>بنك MT:</strong> حساب خاص لكل موظف</li>
+                            <li><strong>القيمة:</strong> قيمة العملة مرتبطة بأداء الشركة</li>
+                            <li><strong>الصرف:</strong> داخل نظام الشركة فقط</li>
+                        </ul>
+                        <p>يمكن استخدام عملة MT لشراء:</p>
+                        <ul style="margin-right: 1.5rem;">
+                            <li>دورات تدريبية متقدمة</li>
+                            <li>معدات وأدوات عمل</li>
+                            <li>إجازات إضافية</li>
+                            <li>مشاركة في أرباح المشاريع</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="mt-system">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>كيف يمكنني صرف عملة MT؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>يمكن صرف عملة MT من خلال:</p>
+                        <ol style="margin-right: 1.5rem;">
+                            <li><strong>متجر MT الداخلي:</strong> شراء منتجات وخدمات</li>
+                            <li><strong>بنك MT:</strong> تحويل للأعضاء الآخرين</li>
+                            <li><strong>الترقيات:</strong> شراء ترقيات داخلية</li>
+                            <li><strong>المزايا:</strong> الحصول على مزايا خاصة</li>
+                        </ol>
+                        <p><strong>⚠️ ملاحظة:</strong> لا يمكن صرف عملة MT بعملات أخرى خارج النظام.</p>
+                    </div>
+                </div>
+                
+                <!-- فئة: العمل -->
+                <div class="faq-item" data-category="work">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>كم عدد ساعات العمل المطلوبة؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نظام العمل المرن في Master Taha:</p>
+                        <ul style="margin-right: 1.5rem;">
+                            <li><strong>دوام جزئي:</strong> 4-6 ساعات يومياً</li>
+                            <li><strong>دوام كامل:</strong> 8 ساعات يومياً (للخريجين)</li>
+                            <li><strong>العن بُعد:</strong> متاح لمعظم الوظائف</li>
+                            <li><strong>المرونة:</strong> نراعي جداول الدراسة والامتحانات</li>
+                        </ul>
+                        <p><strong>📍 العمل من المقر:</strong> حلب، سوريا - بيئة عمل إبداعية ومجهزة</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="work">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>هل يوجد تدريب وتطوير للموظفين؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نعم، نقدم برامج تدريب وتطوير شاملة:</p>
+                        <ul style="margin-right: 1.5rem;">
+                            <li><strong>تدريب داخلي:</strong> مجاني لجميع الموظفين</li>
+                            <li><strong>دورات متخصصة:</strong> يمكن شراؤها بعملة MT</li>
+                            <li><strong>توجيه وإرشاد:</strong> من المطورين ذوي الخبرة</li>
+                            <li><strong>مشاريع حقيقية:</strong> تطبيق المهارات عملياً</li>
+                            <li><strong>شهادات:</strong> معتمدة من الشركة</li>
+                        </ul>
+                        <p>نسعى لتحويل موظفينا إلى محترفين في مجالهم.</p>
+                    </div>
+                </div>
+                
+                <!-- فئة: التواصل -->
+                <div class="faq-item" data-category="contact">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>كيف يمكنني التواصل مع فريق التوظيف؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>يمكنك التواصل معنا عبر:</p>
+                        <ul style="margin-right: 1.5rem;">
+                            <li><strong>البريد الإلكتروني:</strong> mastrth14@gmail.com</li>
+                            <li><strong>الواتساب 1:</strong> 0959570730</li>
+                            <li><strong>الواتساب 2:</strong> 0982944894</li>
+                            <li><strong>قناة التلجرام:</strong> @MasterTaha</li>
+                            <li><strong>قناة اليوتيوب:</strong> Master Taha Games</li>
+                        </ul>
+                        <p><strong>⏰ ساعات العمل:</strong> الأحد - الخميس، 9 صباحاً - 5 مساءً (بتوقيت حلب)</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="application">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>ماذا لو لم أتلق رداً على طلبي؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>إذا لم تتلق رداً خلال 7 أيام عمل، ننصحك بما يلي:</p>
+                        <ol style="margin-right: 1.5rem;">
+                            <li>تفقد بريدك الإلكتروني ومجلد "الرسائل غير المرغوب فيها"</li>
+                            <li>استخدم صفحة "تتبع الطلب" على موقعنا</li>
+                            <li>تواصل معنا عبر البريد الإلكتروني أو الواتساب</li>
+                            <li>يمكنك إعادة التقديم بعد 3 أشهر</li>
+                        </ol>
+                        <p><strong>📞 للاتصال:</strong> mastrth14@gmail.com | 0959570730 | 0982944894</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="contact">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>هل يمكنني زيارة مكتب الشركة في حلب؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نعم، يمكنك زيارة مكتبنا في حلب بعد تحديد موعد مسبق. ننصحك بما يلي:</p>
+                        <ul style="margin-right: 1.5rem;">
+                            <li>تواصل معنا عبر الواتساب لتحديد موعد</li>
+                            <li>احضر معك نسخة من مستنداتك</li>
+                            <li>كن مستعداً لمقابلة قصيرة</li>
+                            <li>الزيارة خلال ساعات العمل الرسمية</li>
+                        </ul>
+                        <p><strong>📍 العنوان:</strong> حلب، سوريا (سيتم إرسال العنوان الدقيق بعد تحديد الموعد)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم الأسئلة الإضافية -->
+            <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--border);">
+                <h3 style="color: var(--secondary); margin-bottom: 1rem;">
+                    <i class="fas fa-comment-dots"></i> لم تجد إجابة لسؤالك؟
+                </h3>
+                <p style="color: #666; margin-bottom: 1.5rem;">تواصل معنا مباشرة وسنكون سعداء بمساعدتك</p>
+                <button onclick="showPage('contact')" class="cta-button" style="background-color: var(--success);">
+                    <i class="fas fa-headset"></i> تواصل معنا الآن
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة الاتصال -->
+    <section id="contact-page" class="page">
+        <div class="container">
+            <h1 style="text-align: center; margin: 2rem 0; color: var(--secondary);">
+                <i class="fas fa-headset"></i> تواصل معنا
+            </h1>
+            
+            <div class="alert alert-info" style="max-width: 800px; margin: 0 auto 2rem;">
+                <i class="fas fa-map-marker-alt"></i>
+                <strong>📍 مقرنا الرئيسي:</strong> حلب، سوريا
+                <p>نعمل من قلب المدينة التاريخية على بناء المستقبل الرقمي للشباب العربي</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>البريد الإلكتروني</h3>
+                    <p>للاستفسارات حول التوظيف:</p>
+                    <p style="color: var(--primary); font-weight: bold;">mastrth14@gmail.com</p>
+                    <small style="color: #666;">الرد خلال 24-48 ساعة</small>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>الواتساب الرئيسي</h3>
+                    <p>للتواصل المباشر:</p>
+                    <p style="color: var(--primary); font-weight: bold;">0959570730</p>
+                    <small style="color: #666;">ساعات العمل: 9 صباحاً - 5 مساءً</small>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>الواتساب الثانوي</h3>
+                    <p>للاستفسارات الإضافية:</p>
+                    <p style="color: var(--primary); font-weight: bold;">0982944894</p>
+                    <small style="color: #666;">للحالات الطارئة فقط</small>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>المكتب الرئيسي</h3>
+                    <p>📍 حلب، سوريا</p>
+                    <p>🕐 9 صباحاً - 5 مساءً</p>
+                    <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">
+                        <i class="fas fa-city"></i> من حلب التاريخية إلى العالم الرقمي
+                    </p>
+                </div>
+            </div>
+            
+            <div class="alert alert-warning" style="max-width: 800px; margin: 2rem auto;">
+                <h4><i class="fas fa-exclamation-circle"></i> ملاحظات هامة:</h4>
+                <ul style="margin-right: 1rem;">
+                    <li>يرجى التواصل خلال ساعات العمل الرسمية</li>
+                    <li>للاستفسارات العاجلة استخدم الواتساب</li>
+                    <li>للاستفسارات التفصيلية استخدم البريد الإلكتروني</li>
+                    <li>زيارة المكتب تتطلب تحديد موعد مسبق</li>
+                </ul>
+            </div>
+            
+            <div style="text-align: center; margin: 3rem 0;">
+                <h3>تابعنا على وسائل التواصل</h3>
+                <div class="social-platforms">
+                    <a href="https://youtube.com/channel/UCiGXynuw9cIlM0nbMpTrcxA?si=sruQhkdxRyaVYmLH" 
+                       target="_blank" class="social-platform youtube">
+                        <i class="fab fa-youtube"></i>
+                        <span>قناة اليوتيوب</span>
+                    </a>
+                    
+                    <a href="https://t.me/boost/mastertaha1" 
+                       target="_blank" class="social-platform telegram">
+                        <i class="fab fa-telegram"></i>
+                        <span>قناة التلجرام</span>
+                    </a>
+                    
+                    <a href="https://whatsapp.com/channel/0029VbBzRpi9mrGb1NNSjR2B" 
+                       target="_blank" class="social-platform whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>قناة الواتساب</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Master Taha</h4>
+                    <p>شركة سورية مقرها حلب، متخصصة في تطوير الألعاب والتطبيقات</p>
+                    <p><i class="fas fa-map-marker-alt"></i> حلب - سوريا</p>
+                    <p><i class="fas fa-users"></i> فريق من المراهقين الموهوبين (16-19 سنة)</p>
+                    
+                    <div class="social-links">
+                        <a href="https://youtube.com/channel/UCiGXynuw9cIlM0nbMpTrcxA?si=sruQhkdxRyaVYmLH" target="_blank" title="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://t.me/boost/mastertaha1" target="_blank" title="تلجرام">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029VbBzRpi9mrGb1NNSjR2B" target="_blank" title="واتساب">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="#" onclick="showPage('home')" style="color: white; text-decoration: none;">الرئيسية</a></li>
+                        <li><a href="#" onclick="showPage('apply')" style="color: white; text-decoration: none;">تقديم طلب</a></li>
+                        <li><a href="#" onclick="showPage('track')" style="color: white; text-decoration: none;">تتبع الطلب</a></li>
+                        <li><a href="#" onclick="showPage('faq')" style="color: white; text-decoration: none;">الأسئلة الشائعة</a></li>
+                        <li><a href="#" onclick="showPage('contact')" style="color: white; text-decoration: none;">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>معلومات التواصل</h4>
+                    <p><i class="fas fa-envelope"></i> mastrth14@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> 0959570730</p>
+                    <p><i class="fas fa-phone"></i> 0982944894</p>
+                    <p>جميع الحقوق محفوظة © 2024 Master Taha</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>من حلب إلى العالم: نبني مستقبلاً رقمياً للشباب العربي</p>
+                <p>بسم الله الرحمن الرحيم - وقل اعملوا فسيرى الله عملكم ورسوله والمؤمنون</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">
+                    📍 حلب، سوريا | 📧 mastrth14@gmail.com | 📱 0959570730
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== دوال إدارة الصفحات =====
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+            
+            document.getElementById(pageId + '-page').classList.add('active');
+            
+            if (pageId === 'home') {
+                document.querySelector('nav a[onclick*="home"]').classList.add('active');
+            } else {
+                document.querySelector(`nav a[onclick*="${pageId}"]`).classList.add('active');
+            }
+            
+            window.scrollTo(0, 0);
+        }
+        
+        // ===== التحقق من العمر والجنسية =====
+        document.getElementById('birthDate').addEventListener('change', function() {
+            const birthDate = new Date(this.value);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            
+            if (age < 16) {
+                alert('الحد الأدنى للعمر هو 16 سنة');
+                this.value = '';
+            } else if (age < 18) {
+                document.getElementById('parent-approval-section').classList.remove('hidden');
+                document.getElementById('parentFile').required = true;
+            } else {
+                document.getElementById('parent-approval-section').classList.add('hidden');
+                document.getElementById('parentFile').required = false;
+            }
+        });
+        
+        // ===== التحقق من الجنسية =====
+        document.getElementById('nationality').addEventListener('change', function() {
+            const israelWarning = document.getElementById('israel-warning');
+            
+            if (this.value === 'IL' || this.value.toLowerCase().includes('israel')) {
+                israelWarning.classList.remove('hidden');
+                this.value = '';
+            } else {
+                israelWarning.classList.add('hidden');
+            }
+        });
+        
+        // ===== معالجة نموذج التقديم =====
+        document.getElementById('application-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const terms = document.getElementById('terms');
+            if (!terms.checked) {
+                alert('يجب الموافقة على الشروط والأحكام');
+                return;
+            }
+            
+            const nationality = document.getElementById('nationality').value;
+            if (nationality.toLowerCase().includes('israel') || nationality === 'IL') {
+                alert('غير مسموح للتقديم من هذه الجنسية');
+                return;
+            }
+            
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                birthDate: document.getElementById('birthDate').value,
+                nationality: nationality,
+                city: document.getElementById('city').value,
+                country: document.getElementById('country').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                jobPosition: document.getElementById('jobPosition') ? document.getElementById('jobPosition').value : '',
+                portfolio: document.getElementById('portfolio') ? document.getElementById('portfolio').value : '',
+                questions: {
+                    q1: document.getElementById('question1') ? document.getElementById('question1').value : '',
+                    q2: document.getElementById('question2') ? document.getElementById('question2').value : '',
+                    q3: document.getElementById('question3') ? document.getElementById('question3').value : ''
+                }
+            };
+            
+            localStorage.setItem('lastApplication', JSON.stringify(formData));
+            
+            // توليد رقم طلب عشوائي
+            const randomNum = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            if (document.getElementById('random-number')) {
+                document.getElementById('random-number').textContent = randomNum;
+            }
+            
+            // حفظ البيانات للتتبع
+            localStorage.setItem('trackingData', JSON.stringify({
+                applicationNumber: 'MT-APP-' + randomNum,
+                applicantName: formData.fullName,
+                position: formData.jobPosition ? document.getElementById('jobPosition').options[document.getElementById('jobPosition').selectedIndex].text : 'مطور ألعاب',
+                email: formData.email,
+                date: new Date().toLocaleDateString('ar-SA', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                })
+            }));
+            
+            showPage('confirmation');
+        });
+        
+        // ===== تتبع الطلب =====
+        function trackApplication() {
+            const trackNumber = document.getElementById('track-number').value;
+            const trackEmail = document.getElementById('track-email').value;
+            
+            if (!trackNumber || !trackEmail) {
+                alert('يرجى ملء جميع الحقول');
+                return;
+            }
+            
+            // محاكاة البيانات (في النسخة الحقيقية سيتم الاتصال بالخادم)
+            const trackingData = localStorage.getItem('trackingData');
+            let applicantData;
+            
+            if (trackingData) {
+                applicantData = JSON.parse(trackingData);
+            } else {
+                // بيانات افتراضية للعرض
+                applicantData = {
+                    applicationNumber: trackNumber,
+                    applicantName: 'طه زيات',
+                    position: 'مطور ألعاب (Unity/Unreal)',
+                    date: '15 مارس 2024'
+                };
+            }
+            
+            // عرض النتائج
+            document.getElementById('result-number').textContent = trackNumber;
+            document.getElementById('applicant-name').textContent = applicantData.applicantName;
+            document.getElementById('applicant-position').textContent = applicantData.position;
+            document.getElementById('applicant-date').textContent = applicantData.date;
+            
+            document.getElementById('track-result').style.display = 'block';
+            
+            // التمرير للنتائج
+            document.getElementById('track-result').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // ===== الأسئلة الشائعة =====
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('i');
+            
+            if (answer.classList.contains('open')) {
+                answer.classList.remove('open');
+                element.classList.remove('active');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                // إغلاق جميع الإجابات الأخرى
+                document.querySelectorAll('.faq-answer').forEach(item => {
+                    item.classList.remove('open');
+                });
+                document.querySelectorAll('.faq-question').forEach(item => {
+                    item.classList.remove('active');
+                    item.querySelector('i').classList.remove('fa-chevron-up');
+                    item.querySelector('i').classList.add('fa-chevron-down');
+                });
+                
+                answer.classList.add('open');
+                element.classList.add('active');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        }
+        
+        function filterFAQs(category) {
+            const faqItems = document.querySelectorAll('.faq-item');
+            const categoryButtons = document.querySelectorAll('.faq-category-btn');
+            
+            // تحديث الأزرار النشطة
+            categoryButtons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // فلترة الأسئلة
+            faqItems.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        function searchFAQs() {
+            const searchTerm = document.getElementById('faq-search').value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            const questions = document.querySelectorAll('.faq-question span');
+            const answers = document.querySelectorAll('.faq-answer');
+            
+            faqItems.forEach((item, index) => {
+                const questionText = questions[index].textContent.toLowerCase();
+                const answerText = answers[index].textContent.toLowerCase();
+                
+                if (questionText.includes(searchTerm) || answerText.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    
+                    // فتح السؤال إذا كان البحث مطابقاً للإجابة
+                    if (answerText.includes(searchTerm) && !answers[index].classList.contains('open')) {
+                        toggleFAQ(questions[index].parentElement);
+                    }
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // ===== تهيئة الصفحة =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // إضافة التاريخ الحالي
+            const today = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            if (document.getElementById('app-date')) {
+                document.getElementById('app-date').textContent = today.toLocaleDateString('ar-SA', options);
+            }
+            
+            // تعبئة بيانات التتبع التلقائية إذا كانت موجودة
+            const trackingData = localStorage.getItem('trackingData');
+            if (trackingData && document.getElementById('track-number')) {
+                const data = JSON.parse(trackingData);
+                document.getElementById('track-number').value = data.applicationNumber;
+                document.getElementById('track-email').value = data.email || '';
+            }
+            
+            // فتح أول سؤال في الأسئلة الشائعة تلقائياً
+            const firstFaq = document.querySelector('.faq-question');
+            if (firstFaq) {
+                toggleFAQ(firstFaq);
+            }
+        });
+    </script>
+</body>
+</html>
